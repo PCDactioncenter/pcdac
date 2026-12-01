@@ -285,9 +285,6 @@
       .badge-program {
         background-color: #0284c7;
       }
-      .badge-briefer {
-        background-color: #4f46e5;
-      }
       .badge-office {
         background-color: #004494;
       }
@@ -371,13 +368,26 @@
           background 0.2s,
           color 0.2s;
       }
-      .dropdown:hover .dropdown-content,
+      .dropdown:hover > .dropdown-content,
       .dropdown-content.show {
         display: block;
       }
       .dropdown-content a:hover {
         color: #00c3ff !important;
         background-color: rgba(255, 255, 255, 0.05);
+      }
+      .urgent-devt-menu .nested-dropdown {
+        display: block;
+        height: auto;
+        padding: 0;
+      }
+      .urgent-devt-menu .nested-dropdown > .dropbtn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 15px 16px;
+      }
+      .urgent-devt-menu .nested-dropdown-content {
+        position: static;
       }
       .banner-container {
         width: 100%;
@@ -634,69 +644,6 @@
         display: block;
         border-radius: 4px;
       }
-      .briefer-grid-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-        justify-items: center;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-      .briefer-card {
-        background-color: transparent;
-        padding: 0;
-        width: 100%;
-        max-width: 340px;
-        box-sizing: border-box;
-        transition: transform 0.2s;
-        position: relative;
-        border-radius: 14px;
-        overflow: hidden;
-        cursor: pointer;
-      }
-      .briefer-card:hover {
-        transform: translateY(-5px);
-      }
-      .briefer-card::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 50%;
-        background: linear-gradient(
-          to top,
-          rgba(0, 0, 0, 0.9) 0%,
-          transparent 100%
-        );
-        pointer-events: none;
-        z-index: 1;
-      }
-      .briefer-card img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        border-radius: 14px;
-        cursor: pointer;
-        display: block;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-      }
-      .briefer-card-title {
-        position: absolute;
-        bottom: 20px;
-        left: 15px;
-        right: 15px;
-        font-weight: bold;
-        color: #ffffff;
-        font-size: 1.1rem;
-        text-align: left;
-        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
-        pointer-events: none;
-        line-height: 1.3;
-        z-index: 2;
-      }
-      .briefer-modal,
       .modal {
         display: none;
         position: fixed;
@@ -710,7 +657,6 @@
         justify-content: center;
         overflow: hidden;
       }
-      .briefer-modal-content,
       .modal-content {
         max-width: 95%;
         max-height: 95%;
@@ -718,13 +664,6 @@
         border-radius: 8px;
         transition: transform 0.2s ease-out;
       }
-      .briefer-modal-content {
-        cursor: grab;
-      }
-      .briefer-modal-content:active {
-        cursor: grabbing;
-      }
-      .briefer-close,
       .modal-content .close {
         position: absolute;
         top: 15px;
@@ -739,7 +678,6 @@
         border: none;
         padding: 10px;
       }
-      .briefer-close:hover,
       .modal-content .close:hover {
         color: #ff4444;
       }
@@ -1780,33 +1718,36 @@
                 </div>
               </div>
               <div class="dropdown">
-                <button
-                  class="dropbtn"
-                  onclick="showPage('urgent-devt'); toggleDropdown(event)"
-                >
-                  URGENT DEVT MODE ▾
+                <button class="dropbtn" onclick="toggleDropdown(event)">
+                  ISSUANCES ▾
                 </button>
                 <div class="dropdown-content">
                   <a onclick="showPage('executive-database')"
-                    >Executive Database</a
+                    >Executive Order</a
                   >
                   <a onclick="showPage('republic-acts')">Republic Acts</a>
                 </div>
               </div>
-              <div class="dropdown">
-                <button
-                  class="dropbtn"
-                  onclick="showPage('projects'); toggleDropdown(event)"
-                >
-                  PROJECTS ▾
+              <div class="dropdown urgent-devt-menu">
+                <button class="dropbtn" onclick="toggleDropdown(event)">
+                  URGENT DEVT MODE ▾
                 </button>
                 <div class="dropdown-content">
-                  <a onclick="showPage('videos')">Videos</a>
-                  <a onclick="showPage('maps')">Maps</a>
+                  <a onclick="showPage('programs')">PROGRAMS</a>
+                  <div class="dropdown nested-dropdown">
+                    <button
+                      class="dropbtn"
+                      onclick="toggleProjectsDropdown(event)"
+                    >
+                      PROJECTS ▾
+                    </button>
+                    <div class="dropdown-content nested-dropdown-content">
+                      <a onclick="showPage('videos')">Videos</a>
+                      <a onclick="showPage('maps')">Maps</a>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <a onclick="showPage('programs')">PROGRAMS</a>
 
               <div class="nav-search-container" id="navSearchContainer">
                 <div class="nav-search-wrapper" id="navSearchWrapper">
@@ -1932,7 +1873,7 @@
                   ><u
                     ><a
                       href="#"
-                      onclick="openModal('modal-pdf', '1CFOPSNK3UAr_t00POa8ri-QpBVx52hyL'); return false;"
+                      onclick="openModal('modal-pdf', '18mCM1ApaGiD-vMMkm-4A6WorAN1h1nrp'); return false;"
                       style="color: inherit"
                       >Executive Order No. 111, Series of 2025</a
                     ></u
@@ -2144,90 +2085,6 @@
         </div>
       </div>
 
-      <div id="urgent-devt" class="page-section" style="padding-top: 0">
-        <div class="full-width-header">
-          <h1>PROJECT BRIEFERS</h1>
-        </div>
-        <div class="content-container">
-          <p
-            style="
-              font-size: 15px;
-              line-height: 1.6;
-              color: #444;
-              margin-bottom: 40px;
-              text-align: justify;
-              padding: 0 10px;
-            "
-          >
-            Under the leadership of Governor Arthur R. Defensor, Jr., the
-            Province of Iloilo has championed transformative and innovative
-            programs that advance resilient, inclusive, and sustainable
-            development. Guided by a vision of a robust, progressive, globally
-            competitive, and resilient Province of Iloilo, the Provincial
-            Government has invested and collaborated with National Government
-            Agencies in advancing development projects that translate into
-            accessible and efficient public services. Through decisive
-            leadership, sound policies, and collaborative governance, these
-            initiatives continue to enhance service delivery, empower
-            communities toward a safer, more progressive, and prosperous
-            province.
-          </p>
-        </div>
-        <div id="briefersGrid" class="briefer-grid-container">
-          <div
-            class="briefer-card"
-            id="briefer-0"
-            onclick="openBrieferModal('https://drive.google.com/thumbnail?id=1CZlQSMdv9ZnQphYcdQqOZvqDeRFVA2Jh&sz=w2000')"
-          >
-            <img
-              src="https://drive.google.com/thumbnail?id=1CZlQSMdv9ZnQphYcdQqOZvqDeRFVA2Jh&sz=w1000"
-              alt="DPWHRVI Aganan Flyover"
-              onerror="this.src='https://via.placeholder.com/340x450?text=DPWHRVI+Aganan+Flyover'"
-            />
-            <div class="briefer-card-title">DPWHRVI Aganan Flyover</div>
-          </div>
-
-          <div
-            class="briefer-card"
-            id="briefer-1"
-            onclick="openBrieferModal('https://drive.google.com/thumbnail?id=1O2aPlzjdsElY5yH5OgKqior1Unu9Ovaf&sz=w2000')"
-          >
-            <img
-              src="https://drive.google.com/thumbnail?id=1O2aPlzjdsElY5yH5OgKqior1Unu9Ovaf&sz=w1000"
-              alt="DPWHRVI Panay East West"
-              onerror="this.src='https://via.placeholder.com/340x450?text=DPWHRVI+Panay+East+West'"
-            />
-            <div class="briefer-card-title">DPWHRVI Panay East West</div>
-          </div>
-
-          <div
-            class="briefer-card"
-            id="briefer-2"
-            onclick="openBrieferModal('https://drive.google.com/thumbnail?id=1SoNzahUXBzhZujzLMmX5laPDiQnx41Xc&sz=w2000')"
-          >
-            <img
-              src="https://drive.google.com/thumbnail?id=1SoNzahUXBzhZujzLMmX5laPDiQnx41Xc&sz=w1000"
-              alt="DPWHRVI Ungka Flyover"
-              onerror="this.src='https://via.placeholder.com/340x450?text=DPWHRVI+Ungka+Flyover'"
-            />
-            <div class="briefer-card-title">DPWHRVI Ungka Flyover</div>
-          </div>
-
-          <div
-            class="briefer-card"
-            id="briefer-3"
-            onclick="openBrieferModal('https://drive.google.com/thumbnail?id=1106_ueEqbi2rk4AFWr0drFGQfoBVY0jZ&sz=w2000')"
-          >
-            <img
-              src="https://drive.google.com/thumbnail?id=1106_ueEqbi2rk4AFWr0drFGQfoBVY0jZ&sz=w1000"
-              alt="IDC JRMP II"
-              onerror="this.src='https://via.placeholder.com/340x450?text=IDC+JRMP+II'"
-            />
-            <div class="briefer-card-title">IDC JRMP II</div>
-          </div>
-        </div>
-      </div>
-
       <div id="executive-database" class="page-section" style="padding: 0">
         <div class="eo-app-wrapper">
           <div class="eo-sidebar">
@@ -2394,13 +2251,13 @@
               Project Videos
             </div>
             <div class="vid-tab" onclick="switchVidTab(this, 'GOV AVP')">
-              Gov AVP
+              PROGRAM VIDEOS
             </div>
             <div class="vid-tab" onclick="switchVidTab(this, 'TOURISM VIDEOS')">
-              Tourism Videos
+              PROMOTIONAL Videos
             </div>
             <div class="vid-tab" onclick="switchVidTab(this, 'OTHER VIDEOS')">
-              Other Videos
+              OTHER VIDEOS
             </div>
           </div>
         </div>
@@ -2555,14 +2412,6 @@
         allow="autoplay"
         allowfullscreen
       ></iframe>
-    </div>
-    <div id="brieferModal" class="briefer-modal">
-      <span class="briefer-close" onclick="closeBrieferModal()">×</span>
-      <img
-        class="briefer-modal-content"
-        id="brieferFullImg"
-        draggable="false"
-      />
     </div>
     <div id="galleryImageModal" class="gallery-modal">
       <span class="gallery-modal-close" onclick="closeGalleryFullscreenModal()"
@@ -2839,7 +2688,6 @@
             "about",
             "contact",
             "ipg-welcome",
-            "urgent-devt",
             "executive-database",
             "republic-acts",
             "programs",
@@ -2858,13 +2706,22 @@
       function toggleMobileMenu() {
         document.getElementById("navRight").classList.toggle("active");
       }
+      function toggleProjectsDropdown(event) {
+        if (window.innerWidth <= 850) {
+          toggleDropdown(event);
+        } else {
+          showPage("projects");
+        }
+      }
       function toggleDropdown(event) {
         if (window.innerWidth <= 850) {
           event.preventDefault();
           event.stopPropagation();
           let content = event.currentTarget.nextElementSibling;
           document.querySelectorAll(".dropdown-content").forEach((c) => {
-            if (c !== content) c.classList.remove("show");
+            if (c !== content && !c.contains(content)) {
+              c.classList.remove("show");
+            }
           });
           content.classList.toggle("show");
         }
@@ -2882,7 +2739,7 @@
       });
       function openModal(modalId, url = null) {
         if (modalId === "modal-pdf" && url) {
-          if (url === "1CFOPSNK3UAr_t00POa8ri-QpBVx52hyL") {
+          if (url === "18mCM1ApaGiD-vMMkm-4A6WorAN1h1nrp") {
             document.querySelector("#modal-pdf iframe").src =
               `https://drive.google.com/file/d/${url}/preview`;
           } else {
@@ -2904,7 +2761,6 @@
         if (
           event.target.classList.contains("modal") &&
           event.target.id !== "modal-pdf" &&
-          event.target.id !== "brieferModal" &&
           event.target.id !== "galleryImageModal"
         ) {
           event.target.style.display = "none";
@@ -3029,10 +2885,10 @@
             type: "About Us",
             name: "Our Mandate",
             desc: "Section 5 of Executive Order No. 111, Series of 2025.",
-            img: "https://drive.google.com/thumbnail?id=1f184eXwGZlUGfNBdrYGwPY7Q1VoWIEqN&sz=w1000",
+            img: "https://drive.google.com/thumbnail?id=18mCM1ApaGiD-vMMkm-4A6WorAN1h1nrp&sz=w1000",
             section: "about",
             modalId: "modal-pdf",
-            link: "1CFOPSNK3UAr_t00POa8ri-QpBVx52hyL",
+            link: "18mCM1ApaGiD-vMMkm-4A6WorAN1h1nrp",
           },
           {
             type: "Page",
@@ -3074,27 +2930,6 @@
         ];
 
         staticPages.forEach((item) => window.globalSearchData.push(item));
-
-        const brieferCards = document.querySelectorAll(
-          "#briefersGrid .briefer-card",
-        );
-        brieferCards.forEach((card, idx) => {
-          const titleEl = card.querySelector(".briefer-card-title");
-          const imgEl = card.querySelector("img");
-          const title = titleEl ? titleEl.innerText.trim() : "Project Briefer";
-          const imgSrc = imgEl ? imgEl.src : "";
-          const fullImgSrc = imgSrc.replace("&sz=w1000", "&sz=w2000");
-          if (!card.id) card.id = "briefer-" + idx;
-          window.globalSearchData.push({
-            type: "Briefer",
-            name: title,
-            desc: "Urgent Development Mode Project Briefer.",
-            img: imgSrc,
-            link: fullImgSrc,
-            section: "urgent-devt",
-            cardId: card.id,
-          });
-        });
 
         if (typeof allVideos !== "undefined" && Array.isArray(allVideos)) {
           allVideos.forEach((vid) => {
@@ -3225,8 +3060,6 @@
             return { label: "PROJECT", cls: "badge-project" };
           case "Program":
             return { label: "PROGRAM", cls: "badge-program" };
-          case "Briefer":
-            return { label: "BRIEFER", cls: "badge-briefer" };
           case "Office":
             return { label: "OFFICE", cls: "badge-office" };
           case "Video":
@@ -3381,15 +3214,6 @@
           setTimeout(() => {
             const targetCard = document.getElementById(res.cardId);
             if (targetCard) highlightTargetCard(targetCard);
-          }, 120);
-        } else if (res.type === "Briefer") {
-          showPage("urgent-devt");
-          setTimeout(() => {
-            const targetCard = res.cardId
-              ? document.getElementById(res.cardId)
-              : null;
-            if (targetCard) highlightTargetCard(targetCard);
-            if (res.link && res.link !== "#") openBrieferModal(res.link);
           }, 120);
         } else if (res.type === "Office") {
           showPage(res.section || "ipg-welcome");
@@ -5952,6 +5776,10 @@
           url: "https://drive.google.com/thumbnail?id=1Z9guAVAZ_vGEt1jolURjDst0qiW__S8e&sz=w1000",
         },
         {
+          name: "0.1.2.jpg",
+          url: "https://drive.google.com/thumbnail?id=1QT5MtimRdVHFF8bcDOt_J3SOMGso2iZa&sz=w1000",
+        },
+        {
           name: "0.3.jpg",
           url: "https://drive.google.com/thumbnail?id=1VKpTrq9zFdbdOsRmZhC4FweuZHCuHTVM&sz=w1000",
         },
@@ -7750,66 +7578,6 @@
         document.getElementById(tabId).classList.remove("hidden");
         event.currentTarget.classList.add("active");
       }
-      let brieferScale = 1,
-        brieferTranslateX = 0,
-        brieferTranslateY = 0;
-      let brieferIsDragging = false,
-        brieferStartX,
-        brieferStartY;
-      function updateBrieferTransform() {
-        const img = document.getElementById("brieferFullImg");
-        if (img)
-          img.style.transform = `translate(${brieferTranslateX}px, ${brieferTranslateY}px) scale(${brieferScale})`;
-      }
-      function initBrieferModalEvents() {
-        const modalImg = document.getElementById("brieferFullImg");
-        if (!modalImg) return;
-        modalImg.addEventListener("wheel", (e) => {
-          e.preventDefault();
-          if (e.deltaY < 0) brieferScale += 0.15;
-          else brieferScale -= 0.15;
-          brieferScale = Math.min(Math.max(0.5, brieferScale), 5);
-          updateBrieferTransform();
-        });
-        modalImg.addEventListener("mousedown", (e) => {
-          e.preventDefault();
-          brieferIsDragging = true;
-          brieferStartX = e.clientX - brieferTranslateX;
-          brieferStartY = e.clientY - brieferTranslateY;
-          modalImg.style.transition = "none";
-        });
-        window.addEventListener("mouseup", () => {
-          brieferIsDragging = false;
-          modalImg.style.transition = "transform 0.2s ease-out";
-        });
-        window.addEventListener("mousemove", (e) => {
-          if (!brieferIsDragging) return;
-          e.preventDefault();
-          brieferTranslateX = e.clientX - brieferStartX;
-          brieferTranslateY = e.clientY - brieferStartY;
-          updateBrieferTransform();
-        });
-        const modal = document.getElementById("brieferModal");
-        modal.addEventListener("click", function (event) {
-          if (event.target === modal) closeBrieferModal();
-        });
-      }
-      function openBrieferModal(src) {
-        const modal = document.getElementById("brieferModal");
-        const modalImg = document.getElementById("brieferFullImg");
-        modal.style.display = "flex";
-        modalImg.src = getDirectImageUrl(src, "w2000") || src;
-        brieferScale = 1;
-        brieferTranslateX = 0;
-        brieferTranslateY = 0;
-        updateBrieferTransform();
-        document.body.style.overflow = "hidden";
-      }
-      function closeBrieferModal() {
-        document.getElementById("brieferModal").style.display = "none";
-        document.body.style.overflow = "";
-      }
-
       const eoData = {
         quickview: [
           {
@@ -11372,6 +11140,18 @@
         },
         {
           Category: "TOURISM VIDEOS",
+          Title: "2026 Kasadyahan sa Kabanwahanan Launching",
+          Embed:
+            '<iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2305477316904010%2F&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>',
+        },
+        {
+          Category: "TOURISM VIDEOS",
+          Title: "2026 Kasadyahan sa Kabanwahanan Logo",
+          Embed:
+            '<iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1150951007303120%2F&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>',
+        },
+        {
+          Category: "TOURISM VIDEOS",
           Title: "DINAGYANG 2026",
           Embed:
             '<iframe width="560" height="315" src="https://www.youtube.com/embed/6aztKTSMlus?si=U-Qo8NHwvphr067T" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
@@ -11380,7 +11160,7 @@
           Category: "TOURISM VIDEOS",
           Title: "IT HAS TO BE ILOILO",
           Embed:
-            '<iframe width="560" height="315" src="https://www.youtube.com/embed/0JQXAp61wns?si=4vUbcZYQs36EOJib" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
+            '<iframe width="560" height="315" src="https://www.youtube.com/embed/0JQXAp61wns?si=qh3oRL2HeqYZokHs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
         },
         {
           Category: "TOURISM VIDEOS",
@@ -11624,7 +11404,6 @@
         loadDynamicVideosSearch();
         loadHomeContent();
         initIpgOffices();
-        initBrieferModalEvents();
         initExecutiveOrders();
         initRepublicActs();
         loadPrograms();
