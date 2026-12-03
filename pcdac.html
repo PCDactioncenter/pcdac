@@ -3372,9 +3372,9 @@
         }
       }
 
-      //Projects preview
+      //PROJECT'S COVER PAGE
       const hardcodedProjects = [
-                {
+        {
           name: "NEW LUCENA GOVERNMENT CENTER",
           url: "https://lh3.googleusercontent.com/d/1tOmgkkK3H2bB5ZbxbkS41h1_0y_YhDYv=w1000",
           driveUrl: "https://drive.google.com/file/d/1tOmgkkK3H2bB5ZbxbkS41h1_0y_YhDYv/view",
@@ -3646,7 +3646,7 @@
         }
       ];
 
-      //start of the projects subcateogory contents data links
+      //START OF THE HARDCODED CONTENT OF THE PROJECTS
       const newLucenaGovtCenterImages = [
         {
           name: "1.jpg",
@@ -3667,7 +3667,7 @@
         {
           name: "New Lucena OPTION 2.jpg",
           url: "https://drive.google.com/thumbnail?id=1UjYW83gocfhiSXkY2ZN2pb5j9LVl4R6m&sz=w1000",
-        }
+        },
       ];
 
       const pototanGovtCenterImages = [
@@ -6632,7 +6632,8 @@
           url: "https://drive.google.com/thumbnail?id=1ILMV3d8LrJehGd-k-rhQoANxPC4e15IU&sz=w1000",
         }
       ];
-
+      
+      //THIS IS THE PROJECT'S GALLERY LAYOUTING, //IF YOU WANT TO ADD A NEW GALLERY, JUST ADD IT HERE AND CREATE A NEW ARRAY ABOVE
       const hardcodedGalleries = {
         "ABATTOIR SLAUGHTER HOUSE (CONCEPCION)": concepcionAbattoirImages,
         "NEW LUCENA GOVERNMENT CENTER": newLucenaGovtCenterImages,
@@ -6689,7 +6690,7 @@
         "WATER STORAGE": waterStorageImages,
         "X-RAY & CT-SCAN": xRayAndCTScanImages,
 
-        //programs
+        //START OF THE ENCODING OF CONTENT FOR PROGRAMS 
         "PEOPLE CENTERED GOVERNANCE": [
           {
             name: "People Centered Governance People's Participation.png",
@@ -6775,7 +6776,7 @@
           },
         ],
 
-        DSHUD: [
+        "DSHUD": [
           {
             name: "1.jpg",
             url: "https://drive.google.com/thumbnail?id=1pBXA9pG2j_wZ2d3HULwIK2iedWF8jQYC&sz=w1000",
@@ -6862,7 +6863,7 @@
           },
         ],
 
-        KASADYAHAN: [
+        "KASADYAHAN": [
           {
             name: "1.jpg",
             url: "https://drive.google.com/thumbnail?id=1-3GEf-cHoNZEYCMCeUq--aKf0Cmzt0rn&sz=w1000",
@@ -7008,7 +7009,7 @@
         });
       }
 
-      //programs
+      //START OF CODE FOR PROGRAM'S COVER PAGE | ENCODING FOR PROGRAM'S COVER PAGE
       const hardcodedPrograms = [
         {
           name: "PEOPLE CENTERED GOVERNANCE",
@@ -7306,6 +7307,7 @@
 
       function loadMaps() {
         const mapData = {
+          // ENCODING OF DATA FOR MAPS
           FUNDAMENTALS: [
             {
               name: "POWER GENERATION, DISTRIBUTION, AND FRANCHISE AREAS",
@@ -7578,6 +7580,8 @@
         document.getElementById(tabId).classList.remove("hidden");
         event.currentTarget.classList.add("active");
       }
+
+      //ENCODING OF EOs
       const eoData = {
         quickview: [
           {
@@ -7684,6 +7688,13 @@
             link: "https://drive.google.com/file/d/1rwmF2H5pNYAU2x3c9T6eCkThFnVbljR5/view",
             image:
               "https://drive.google.com/thumbnail?id=1YoVHfeqUzDobuIX80qfp3BbVKBRJFCm_&sz=w1000",
+          },
+          {
+            ref: "EXECUTIVE ORDER NO. 170, SERIES 2026",
+            desc: "PRIME for MoRProGRes",
+            link: "https://drive.google.com/file/d/1eR_XV2_HupzLXdEeg_zBhD4El7ZPcm32/view",
+            image:
+              "https://drive.google.com/thumbnail?id=12OWkTiOU6TVQBfFIdxsY_eYfEpBneVDC&sz=w1000",
           },
           {
             ref: "E.O. 173 S. 2024",
@@ -10372,10 +10383,15 @@
             link: "https://drive.google.com/file/d/1HM2JPSFkBW8s-D9SPOwBGpjgd8Wrzpnz/view",
           },
           {
+            ref: "EXECUTIVE ORDER NO. 170, SERIES 2026",
+            desc: "PRIME for MoRProGRes",
+            link: "https://drive.google.com/file/d/1eR_XV2_HupzLXdEeg_zBhD4El7ZPcm32/view",
+          },
+          {
             ref: "EXECUTIVE ORDER NO. 911, SERIES 2026",
             desc: "TO INSTITUTE THE PROGRAM FOR RESILIENCE OF ILOILO IN MIND AND EMOTION  FOR MoRProGRes ILOILO (PRIME)",
             link: "https://drive.google.com/file/d/1KxvE60d1OVjIUIatn4SRTmzB97BPkUTW/view",
-          },
+          }
         ],
       };
 
@@ -10908,7 +10924,7 @@
         });
       }
 
-      //videos
+      //ENCODING OF VIDEOS
       const allVideos = [
         {
           Category: "PROJECT VIDEOS",
