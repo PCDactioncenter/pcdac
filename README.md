@@ -103,7 +103,7 @@ Below is how you will encode data needed to be included in the PCD Action Center
         - where the value of "Embed" will be seen on the "YOUTUBE" SHARE > EMBED button, then copy the "<IFRAME>" code and paste it between the ' & '.
         - where the value of "Embed" will be seen on the "FACEBOOK" MORE > EMBED button, then copy the "<IFRAME>" code and paste it between the ' & '.
 
-    4. MAPS
+    6. MAPS
         - search for the "ENCODING OF DATA FOR MAPS", then below is the hardcoded data
         - EXAMPLE:
             {
@@ -112,5 +112,16 @@ Below is how you will encode data needed to be included in the PCD Action Center
             }
         - where the "1Sxkv2cwhwRaXpTfnMQB5KYTyGnhydjOi" is the unique ID from the gdrive link.
 
+    7. Homepage Graphicals
+        - search for the "Graphicals, defined for homepage are stored"
+        - EXAMPLE:
+            const homeData = {
+                leftFbIframe: "https://www.facebook.com/PCDACIloilo",
+                rightFbIframe: "https://www.facebook.com/balita.kapitolyo",
+                communityDefenseImg: "https://lh3.googleusercontent.com/d/  1yddSy7DbwLg65chHJxaUTOvmexd7Zz1g=w1000",
+                pressConferenceImg: "https://lh3.googleusercontent.com/d/1K-nXTHjtfRmK5wVfHJqUJOr4JRCjfk-x=w1000",
+                chiefOfOfficesImg: "https://lh3.googleusercontent.com/d/16ztWvxLEstc3pWoqHCO-91aDi6WdL2o7=w1000",
+                orgChartImg: "https://drive.google.com/thumbnail?id=1YXbfb_UnrAZh7Oks7iDO7_pN25y0C6P8&sz=w1000"
+      };
 
 VIEW THE CHANGES IN THE "LIVE VIEW" for TESTING BEFORE COMMITTING THE CHANGES INTO THE REPOSITORY WHERE IT HAS A AUTO-REDEPLOYING INSTANCE TO AVOID THE CRUMBLING OF THE WEBSITE.
