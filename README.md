@@ -122,6 +122,17 @@ Below is how you will encode data needed to be included in the PCD Action Center
                 pressConferenceImg: "https://lh3.googleusercontent.com/d/1K-nXTHjtfRmK5wVfHJqUJOr4JRCjfk-x=w1000",
                 chiefOfOfficesImg: "https://lh3.googleusercontent.com/d/16ztWvxLEstc3pWoqHCO-91aDi6WdL2o7=w1000",
                 orgChartImg: "https://drive.google.com/thumbnail?id=1YXbfb_UnrAZh7Oks7iDO7_pN25y0C6P8&sz=w1000"
-      };
+            };
+    
+    8. IPG Offices
+        - search for the "hardcodedOffices"
+        - EXAMPLE:
+            {
+                name: "Association of Iloilo Provincial Government Employees",
+                imageUrl: "https://drive.google.com/thumbnail?id=1ZZSSWblgSeH_3KZUJTspioJIUDP6jMWc&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1ZZSSWblgSeH_3KZUJTspioJIUDP6jMWc/view",
+            }
+        - where the "imageUrl" is the image preview that on the IPG Offices tab.
+        - where the "driveUrl" is the file that will be opened after the link is clicked.
 
 VIEW THE CHANGES IN THE "LIVE VIEW" for TESTING BEFORE COMMITTING THE CHANGES INTO THE REPOSITORY WHERE IT HAS A AUTO-REDEPLOYING INSTANCE TO AVOID THE CRUMBLING OF THE WEBSITE.
